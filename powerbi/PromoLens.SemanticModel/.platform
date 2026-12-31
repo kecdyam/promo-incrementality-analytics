@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PromoLens"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "95b801b6-3617-50f2-80b1-ddaaf28df50e"
+  }
+}

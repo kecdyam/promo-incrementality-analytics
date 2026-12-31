@@ -1,0 +1,73 @@
+/// One row per campaign.
+table dim_campaign
+	lineageTag: 138a3b0c-082a-59c7-951a-e59941bf14f8
+
+	column campaign_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: c47a27aa-9e19-56a3-98be-e548645149d3
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column campaign_name
+		dataType: string
+		lineageTag: 6aec31dc-3d23-5c36-95db-3523dfbea35a
+		summarizeBy: none
+		sourceColumn: campaign_name
+
+	column campaign_type
+		dataType: string
+		lineageTag: 1030eb37-ea67-59d2-b51c-bb76c3c847f5
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+	column start_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3ae38486-3b95-5a19-8f80-812315786d14
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column end_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b440dbd4-818b-5017-acdb-a95c8e380d30
+		summarizeBy: none
+		sourceColumn: end_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column duration_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ff0ca43-57dc-51de-bb36-23c19efd87ec
+		summarizeBy: none
+		sourceColumn: duration_days
+
+	column households_contacted
+		dataType: int64
+		formatString: 0
+		lineageTag: 20a534e9-01bd-5765-8954-95f801469dea
+		summarizeBy: none
+		sourceColumn: households_contacted
+
+	partition dim_campaign = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_campaign.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"campaign_id", Int64.Type},
+				        {"campaign_name", type text},
+				        {"campaign_type", type text},
+				        {"start_date", type date},
+				        {"end_date", type date},
+				        {"duration_days", Int64.Type},
+				        {"households_contacted", Int64.Type}
+				    })
+				in
+				    Typed
+

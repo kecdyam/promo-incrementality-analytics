@@ -1,0 +1,32 @@
+/// One row per household contacted by a campaign.
+table fact_campaign_contact
+	lineageTag: 40fd182a-99ae-5436-be91-a314c8c71df9
+
+	column campaign_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c0906e14-3788-5772-bb31-69294435ba9f
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column household_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6cbf4ef7-74e4-5b46-8b73-748405c37743
+		summarizeBy: none
+		sourceColumn: household_id
+
+	partition fact_campaign_contact = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_campaign_contact.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"campaign_id", Int64.Type},
+				        {"household_id", Int64.Type}
+				    })
+				in
+				    Typed
+

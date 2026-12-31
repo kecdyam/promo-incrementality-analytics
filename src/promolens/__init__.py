@@ -1,0 +1,3 @@
+"""PromoLens: grocery campaign incrementality and retention analytics."""
+
+__version__ = "1.0.0"

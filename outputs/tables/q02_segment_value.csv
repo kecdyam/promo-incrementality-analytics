@@ -1,0 +1,7 @@
+segment,households,household_share,net_sales,sales_share,sales_per_household,median_trips,discount_rate,contacted_share
+Core,774,0.3135,3.05884e+06,0.6655,3952,103,0.1421,0.9716
+Regular,591,0.2394,638144,0.1388,1080,45,0.158,0.7039
+Big basket,188,0.0761,486054,0.1058,2585,45,0.1391,0.8936
+Light,478,0.1936,192277,0.0418,402,17,0.156,0.2197
+At risk,198,0.0802,121878,0.0265,616,16,0.1553,0.303
+Lapsed,240,0.0972,98848,0.0215,412,9,0.1452,0.2417

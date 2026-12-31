@@ -1,0 +1,115 @@
+/// Pooled causal estimates, including the placebo check.
+table campaign_effect_pooled
+	lineageTag: 71beba12-6878-59fb-b1e1-2ed95ee5a944
+
+	column history_weeks
+		dataType: int64
+		formatString: 0
+		lineageTag: 21a6f7e4-1a0e-54ac-beaf-e19e36947f99
+		summarizeBy: none
+		sourceColumn: history_weeks
+
+	column group
+		dataType: string
+		lineageTag: fe17d75b-c475-5980-a1a4-aa3b395ff4d9
+		summarizeBy: none
+		sourceColumn: group
+
+	column window
+		dataType: string
+		lineageTag: aab4223f-8852-5e4b-b80c-174ebebcae51
+		summarizeBy: none
+		sourceColumn: window
+
+	column outcome
+		dataType: string
+		lineageTag: 4186a6fc-a22c-5bb8-9403-2926ed70e081
+		summarizeBy: none
+		sourceColumn: outcome
+
+	column campaigns
+		dataType: int64
+		formatString: 0
+		lineageTag: 11c45134-4775-5df6-834d-93e1af5e80d0
+		summarizeBy: none
+		sourceColumn: campaigns
+
+	column contacts
+		dataType: int64
+		formatString: 0
+		lineageTag: f098b597-526a-5f3e-9cac-fa65f1202c36
+		summarizeBy: none
+		sourceColumn: contacts
+
+	column baseline_weekly_spend
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cdfb7122-672f-51de-bc32-4ed1a5200de3
+		summarizeBy: none
+		sourceColumn: baseline_weekly_spend
+
+	column raw_gap
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 6ad927e3-57de-530a-a0b1-a8b4f6e62aa4
+		summarizeBy: none
+		sourceColumn: raw_gap
+
+	column effect
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 71d283c7-5c0e-5fb4-93aa-6d3f4a961be0
+		summarizeBy: none
+		sourceColumn: effect
+
+	column se
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 46b54a92-b44e-5e7c-a31d-c92ea986b09e
+		summarizeBy: none
+		sourceColumn: se
+
+	column ci_low
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cdea67a0-98a7-5f6d-8b1a-54238540cc2a
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 32787613-41c1-5e3b-8a3f-fadcc5c48079
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	column p_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a09e8972-1e4b-5661-9e2b-b9e40c1190cb
+		summarizeBy: none
+		sourceColumn: p_value
+
+	partition campaign_effect_pooled = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\campaign_effect_pooled.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"history_weeks", Int64.Type},
+				        {"group", type text},
+				        {"window", type text},
+				        {"outcome", type text},
+				        {"campaigns", Int64.Type},
+				        {"contacts", Int64.Type},
+				        {"baseline_weekly_spend", type number},
+				        {"raw_gap", type number},
+				        {"effect", type number},
+				        {"se", type number},
+				        {"ci_low", type number},
+				        {"ci_high", type number},
+				        {"p_value", type number}
+				    })
+				in
+				    Typed
+

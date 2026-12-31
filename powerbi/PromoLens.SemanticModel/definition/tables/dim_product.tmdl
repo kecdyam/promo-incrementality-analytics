@@ -1,0 +1,73 @@
+/// One row per product, plus an Unknown member (-1).
+table dim_product
+	lineageTag: b2f2fc80-c491-535d-8015-4272b891a395
+
+	column product_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 6b37b8e0-79a9-569a-9f0e-8ff1bdc0daed
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column manufacturer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ad9e712-354e-52ff-8dff-ac723418ab31
+		summarizeBy: none
+		sourceColumn: manufacturer_id
+
+	column department
+		dataType: string
+		lineageTag: 6aea0956-75b4-50ca-a72f-fd8f04ec8eac
+		summarizeBy: none
+		sourceColumn: department
+
+	column brand
+		dataType: string
+		lineageTag: eb1b7055-3753-5361-b61f-20399dfe965b
+		summarizeBy: none
+		sourceColumn: brand
+
+	column product_category
+		dataType: string
+		lineageTag: d8f1a3ae-b3a4-50f3-8caa-f07a66a6c025
+		summarizeBy: none
+		sourceColumn: product_category
+
+	column product_type
+		dataType: string
+		lineageTag: 8add84a4-9d9e-554e-9e98-0d9469b338f0
+		summarizeBy: none
+		sourceColumn: product_type
+
+	column package_size
+		dataType: string
+		lineageTag: 78bf8441-3f51-5c70-a8cd-a358d6356877
+		summarizeBy: none
+		sourceColumn: package_size
+
+	column has_unit_quantity
+		dataType: boolean
+		lineageTag: e6c56ab9-2d13-5721-ab6e-0c013c4234df
+		summarizeBy: none
+		sourceColumn: has_unit_quantity
+
+	partition dim_product = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_product.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"product_id", Int64.Type},
+				        {"manufacturer_id", Int64.Type},
+				        {"department", type text},
+				        {"brand", type text},
+				        {"product_category", type text},
+				        {"product_type", type text},
+				        {"package_size", type text},
+				        {"has_unit_quantity", type logical}
+				    })
+				in
+				    Typed
+

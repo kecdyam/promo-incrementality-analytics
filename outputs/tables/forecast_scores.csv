@@ -1,0 +1,4 @@
+model,daily_wape,four_week_wape,bias,origins
+Calendar regression,0.0884022,0.0276375,-0.0126474,13
+Recent weekday mean (benchmark),0.0991532,0.0270103,-0.00969507,13
+Exponential smoothing,0.102613,0.0366102,-0.00948949,13

@@ -1,0 +1,119 @@
+/// One row per household, with year-end segment and value decile.
+table dim_household
+	lineageTag: 80cd2515-b707-5e6c-882c-75aa01de31de
+
+	column household_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: b54227d4-9a1c-59b6-8fb2-03db06d9dc3c
+		summarizeBy: none
+		sourceColumn: household_id
+
+	column age
+		dataType: string
+		lineageTag: 5902f12c-9829-5b6a-8b9c-f63d879a7a17
+		summarizeBy: none
+		sourceColumn: age
+
+	column income
+		dataType: string
+		lineageTag: 24d489b1-75f1-52e2-8c4e-600f52e2634d
+		summarizeBy: none
+		sourceColumn: income
+
+	column home_ownership
+		dataType: string
+		lineageTag: e9ff584b-767a-5bae-a5f5-c8f656c4869b
+		summarizeBy: none
+		sourceColumn: home_ownership
+
+	column marital_status
+		dataType: string
+		lineageTag: d97bd579-0f52-5fb7-9a2b-f6645ca5121e
+		summarizeBy: none
+		sourceColumn: marital_status
+
+	column household_size
+		dataType: string
+		lineageTag: a9ef21c8-ae78-5e31-9c64-eff759ab7816
+		summarizeBy: none
+		sourceColumn: household_size
+
+	column household_comp
+		dataType: string
+		lineageTag: 15eaa32e-94b1-5b9e-b15a-bc7058698467
+		summarizeBy: none
+		sourceColumn: household_comp
+
+	column kids_count
+		dataType: string
+		lineageTag: c9953be4-d3db-581f-9740-a906e2d098f4
+		summarizeBy: none
+		sourceColumn: kids_count
+
+	column has_demographics
+		dataType: boolean
+		lineageTag: 37e5317c-9a1e-5924-b739-55cb64409691
+		summarizeBy: none
+		sourceColumn: has_demographics
+
+	column was_contacted
+		dataType: boolean
+		lineageTag: 684fe87b-d728-5244-b48d-8edaff437f74
+		summarizeBy: none
+		sourceColumn: was_contacted
+
+	column segment
+		dataType: string
+		lineageTag: f407e5fe-41c9-5540-8479-99b58131b70b
+		summarizeBy: none
+		sourceColumn: segment
+
+	column value_decile
+		dataType: int64
+		formatString: 0
+		lineageTag: f5f6cbfb-11ba-5f5e-910c-477196016f41
+		summarizeBy: none
+		sourceColumn: value_decile
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 0aca79bf-c006-5474-8ed0-86f20b1c1154
+		summarizeBy: none
+		sourceColumn: recency_days
+
+	column cohort_month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: a07c322a-4b4b-5929-97a2-9029ff037850
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition dim_household = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_household.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"household_id", Int64.Type},
+				        {"age", type text},
+				        {"income", type text},
+				        {"home_ownership", type text},
+				        {"marital_status", type text},
+				        {"household_size", type text},
+				        {"household_comp", type text},
+				        {"kids_count", type text},
+				        {"has_demographics", type logical},
+				        {"was_contacted", type logical},
+				        {"segment", type text},
+				        {"value_decile", Int64.Type},
+				        {"recency_days", Int64.Type},
+				        {"cohort_month", type date}
+				    })
+				in
+				    Typed
+

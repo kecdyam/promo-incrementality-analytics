@@ -1,0 +1,21 @@
+term,label,estimate,se,ci_low,ci_high,p_value,products,product_weeks,r2_within,department
+log_shelf_price,Shelf price elasticity,-0.0157298,0.144703,-0.299348,0.267888,0.913437,60,2885,0.432277,DRUG GM
+log_discount,Loyalty-discount elasticity,-1.38068,0.0861881,-1.5496,-1.21175,9.36517e-58,60,2885,0.432277,DRUG GM
+display_share,Display in all stores,2.38607,0.217741,1.9593,2.81284,6.06234e-28,60,2885,0.432277,DRUG GM
+mailer_share,Mailer in all stores,0.294593,0.0536548,0.189429,0.399756,4.00741e-08,60,2885,0.432277,DRUG GM
+log_shelf_price,Shelf price elasticity,-0.91377,0.116689,-1.14248,-0.685059,4.84827e-15,999,48927,0.234758,GROCERY
+log_discount,Loyalty-discount elasticity,-1.46544,0.0470346,-1.55762,-1.37325,4.1374e-213,999,48927,0.234758,GROCERY
+display_share,Display in all stores,1.46529,0.0498857,1.36752,1.56307,1.21502e-189,999,48927,0.234758,GROCERY
+mailer_share,Mailer in all stores,0.134017,0.0134745,0.107607,0.160427,2.62474e-23,999,48927,0.234758,GROCERY
+log_shelf_price,Shelf price elasticity,0.110078,0.0939667,-0.0740964,0.294253,0.241413,80,3832,0.397281,MEAT
+log_discount,Loyalty-discount elasticity,-1.49056,0.127114,-1.7397,-1.24141,9.35905e-32,80,3832,0.397281,MEAT
+display_share,Display in all stores,-5.95169,2.73344,-11.3092,-0.594153,0.0294533,80,3832,0.397281,MEAT
+mailer_share,Mailer in all stores,0.840578,0.0833413,0.677229,1.00393,6.37316e-24,80,3832,0.397281,MEAT
+log_shelf_price,Shelf price elasticity,-1.46515,0.296716,-2.04672,-0.883589,7.89722e-07,88,4182,0.473713,MEAT-PCKGD
+log_discount,Loyalty-discount elasticity,-1.74244,0.113965,-1.96581,-1.51907,9.01487e-53,88,4182,0.473713,MEAT-PCKGD
+display_share,Display in all stores,2.2844,0.162969,1.96499,2.60382,1.21907e-44,88,4182,0.473713,MEAT-PCKGD
+mailer_share,Mailer in all stores,0.15926,0.0488694,0.0634764,0.255044,0.00111846,88,4182,0.473713,MEAT-PCKGD
+log_shelf_price,Shelf price elasticity,-0.122969,0.124468,-0.366927,0.120988,0.323174,124,6166,0.153517,PRODUCE
+log_discount,Loyalty-discount elasticity,-1.62689,0.188595,-1.99654,-1.25725,6.33297e-18,124,6166,0.153517,PRODUCE
+display_share,Display in all stores,2.78494,0.908827,1.00364,4.56624,0.00218165,124,6166,0.153517,PRODUCE
+mailer_share,Mailer in all stores,0.302538,0.0664741,0.172249,0.432828,5.33355e-06,124,6166,0.153517,PRODUCE

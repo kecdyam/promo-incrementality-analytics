@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "category_detail_04",
+  "position": {
+    "x": 646,
+    "y": 72,
+    "z": 400,
+    "width": 301,
+    "height": 92,
+    "tabOrder": 400
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Retailer Discount Rate"
+                }
+              },
+              "queryRef": "_Measures.Retailer Discount Rate",
+              "nativeQueryRef": "Retailer Discount Rate"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,13 @@
+check,severity,status,rows,reason
+sales_required_keys,critical,pass,0,Every sales line needs its keys
+sales_grain_unique,critical,pass,0,"One row per household, basket and product"
+sales_amounts_not_negative,critical,pass,0,Amounts are published as positive numbers
+sales_week_has_max_7_days,critical,pass,0,Catches a time-zone shift: 8 days in a week means local time was lost
+campaign_dates_ordered,critical,pass,0,Campaign windows must run forwards
+contacts_unique,critical,pass,0,A household is contacted once per campaign
+redemption_was_contacted,critical,pass,0,Only contacted households can redeem
+sales_product_known,warning,warn,4836,Loaded against the Unknown product member
+sales_zero_quantity,warning,warn,8869,"Kept for sales value, left out of unit prices"
+promotions_duplicate_keys,warning,warn,12785,"Collapsed to one row per product, store and week"
+coupons_duplicate_keys,warning,warn,4872,Removed when loading the bridge table
+household_without_demographics,warning,warn,1668,"Shown as 'Not supplied', never imputed"

@@ -1,0 +1,318 @@
+/// All measures. Expected totals are listed in powerbi/README.md.
+table _Measures
+	lineageTag: 583a0f5f-fe0e-5129-81bb-f9822eda65b3
+
+	/// Dollars received by the retailer.
+	measure 'Net Sales' = SUM ( fact_sales[net_sales] )
+		formatString: "$"#,0
+		displayFolder: Sales
+		lineageTag: b0a65650-b95c-55b8-94e6-ae67554453be
+
+	/// Sales at regular shelf price.
+	measure 'Shelf Value' = SUM ( fact_sales[shelf_value] )
+		formatString: "$"#,0
+		displayFolder: Sales
+		lineageTag: 710017dc-bbd8-5bf4-b68b-1108211efd83
+
+	/// Distinct baskets.
+	measure Trips = DISTINCTCOUNT ( fact_sales[basket_id] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 239bc253-9522-5e89-91fc-86874b92a274
+
+	/// Households with a purchase in the selection.
+	measure 'Active Households' = DISTINCTCOUNT ( fact_sales[household_id] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 07753eba-7175-56d5-8f98-2d12bc4195a1
+
+	measure 'Sales per Trip' = DIVIDE ( [Net Sales], [Trips] )
+		formatString: "$"#,0.00
+		displayFolder: Sales
+		lineageTag: eb99ffe4-b898-53ba-8b7b-af0138f7c366
+
+	measure 'Trips per Household' = DIVIDE ( [Trips], [Active Households] )
+		formatString: 0.0
+		displayFolder: Sales
+		lineageTag: d2aa1b1b-722e-5e9e-9f93-704171e67b4a
+
+	measure 'Sales per Household' = DIVIDE ( [Net Sales], [Active Households] )
+		formatString: "$"#,0
+		displayFolder: Sales
+		lineageTag: ba4bf1bb-807f-584f-8dd6-a9866de8b34a
+
+	/// Month to date.
+	measure 'Net Sales MTD' = TOTALMTD ( [Net Sales], dim_date[date_day] )
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: 20ee3b3f-5d58-5bee-88ec-b82a92605a11
+
+	/// Quarter to date.
+	measure 'Net Sales QTD' = TOTALQTD ( [Net Sales], dim_date[date_day] )
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: 57c3609f-3001-5eac-a584-54d52f31d5fc
+
+	measure 'Net Sales Previous Month' = CALCULATE ( [Net Sales], DATEADD ( dim_date[date_day], -1, MONTH ) )
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: a556b3dd-9171-5293-8c03-1ea90566f4fd
+
+	/// Blank in January, which has no earlier month.
+	measure 'Net Sales MoM %' =
+			VAR Previous = [Net Sales Previous Month]
+			RETURN DIVIDE ( [Net Sales] - Previous, Previous )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: 3900925c-2d1a-53fd-9818-b50c34f3c246
+
+	/// Four complete weeks ending on the last day shown.
+	measure 'Net Sales Rolling 28 Days' =
+			CALCULATE (
+			    [Net Sales],
+			    DATESINPERIOD ( dim_date[date_day], MAX ( dim_date[date_day] ), -28, DAY )
+			)
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: 877e4c49-fa5a-5e4d-940b-d687ea603fc4
+
+	/// Weeks 2 to 26.
+	measure 'Net Sales First 25 Weeks' = CALCULATE ( [Net Sales], KEEPFILTERS ( dim_date[week_no] >= 2 && dim_date[week_no] <= 26 ) )
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: 5861f660-ae67-54eb-a8e9-2189dc4c1ad4
+
+	/// Weeks 27 to 51.
+	measure 'Net Sales Second 25 Weeks' = CALCULATE ( [Net Sales], KEEPFILTERS ( dim_date[week_no] >= 27 && dim_date[week_no] <= 51 ) )
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: 7151b1e6-d03b-5a43-916a-2523c7b60ab8
+
+	/// Second 25 weeks minus first 25.
+	measure 'Half-Year Change' = [Net Sales Second 25 Weeks] - [Net Sales First 25 Weeks]
+		formatString: "$"#,0
+		displayFolder: Time intelligence
+		lineageTag: 1b20cd44-7c93-54c3-931b-8364d9ae04ae
+
+	measure 'Half-Year Change %' = DIVIDE ( [Half-Year Change], [Net Sales First 25 Weeks] )
+		formatString: 0.0%
+		displayFolder: Time intelligence
+		lineageTag: bc5ea291-0420-570c-a17e-c3fd17ab4019
+
+	/// Loyalty-price discount, funded by the retailer.
+	measure 'Loyalty Discount' = SUM ( fact_sales[loyalty_discount] )
+		formatString: "$"#,0
+		displayFolder: Discounts
+		lineageTag: d76c5296-750d-56a3-b5cb-56423ed658e2
+
+	/// Retailer's match of a manufacturer coupon.
+	measure 'Coupon Match' = SUM ( fact_sales[coupon_match] )
+		formatString: "$"#,0
+		displayFolder: Discounts
+		lineageTag: b7a01174-292b-5015-b6d0-2535ee57ae7a
+
+	/// Paid by manufacturers.
+	measure 'Manufacturer Coupons' = SUM ( fact_sales[manufacturer_coupon] )
+		formatString: "$"#,0
+		displayFolder: Discounts
+		lineageTag: 2e365906-4ab9-5ec6-b4ca-11fa34783c61
+
+	/// Retailer-funded discount as a share of shelf value.
+	measure 'Retailer Discount Rate' = DIVIDE ( [Loyalty Discount] + [Coupon Match], [Shelf Value] )
+		formatString: 0.0%
+		displayFolder: Discounts
+		lineageTag: d5b72f5f-ab82-58e6-924e-eee70291cb1a
+
+	/// Share of sales across all segments and deciles.
+	measure 'Share of Net Sales' =
+			DIVIDE (
+			    [Net Sales],
+			    CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_household[segment], dim_household[value_decile] ) )
+			)
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 3f5d0b6a-a876-5826-8b76-e81954f05b25
+
+	/// Sales share of this value decile and those above it.
+	measure 'Cumulative Share by Decile' =
+			VAR CurrentDecile = MAX ( dim_household[value_decile] )
+			VAR AllDeciles =
+			    CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_household[value_decile] ) )
+			VAR UpToHere =
+			    CALCULATE (
+			        [Net Sales],
+			        REMOVEFILTERS ( dim_household[value_decile] ),
+			        dim_household[value_decile] <= CurrentDecile
+			    )
+			RETURN DIVIDE ( UpToHere, AllDeciles )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: 2d91a1aa-47e9-5ec1-b151-bd881c9f551c
+
+	/// Share of a first-seen cohort shopping N months later.
+	measure 'Cohort Retention' =
+			VAR Cohort = SELECTEDVALUE ( dim_household[cohort_month] )
+			VAR TargetMonth = EDATE ( Cohort, SELECTEDVALUE ( month_offset[months_since_first] ) )
+			VAR CohortSize =
+			    CALCULATE ( COUNTROWS ( dim_household ), REMOVEFILTERS ( dim_date ) )
+			VAR Returned =
+			    CALCULATE (
+			        [Active Households],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[month_start] = TargetMonth
+			    )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( Cohort ) && TargetMonth <= DATE ( 2017, 12, 1 ),
+			        DIVIDE ( Returned, CohortSize )
+			    )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: e14a290d-3728-5748-b1db-1ab0267e25f5
+
+	/// Households seen earlier but not in the last 28 days shown.
+	measure 'Inactive 28+ Days' =
+			VAR LastDay = MAX ( dim_date[date_day] )
+			VAR SeenBefore =
+			    CALCULATE (
+			        [Active Households],
+			        REMOVEFILTERS ( dim_date ),
+			        dim_date[date_day] <= LastDay
+			    )
+			VAR SeenRecently =
+			    CALCULATE (
+			        [Active Households],
+			        DATESINPERIOD ( dim_date[date_day], LastDay, -28, DAY )
+			    )
+			RETURN SeenBefore - SeenRecently
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: a129feb9-50dd-5659-aeef-24970c7968f0
+
+	/// Household-campaign pairs.
+	measure Contacts = COUNTROWS ( fact_campaign_contact )
+		formatString: #,0
+		displayFolder: Campaigns
+		lineageTag: 08f0c0f0-1840-5932-97a1-b00747b05703
+
+	measure 'Contacted Households' = DISTINCTCOUNT ( fact_campaign_contact[household_id] )
+		formatString: #,0
+		displayFolder: Campaigns
+		lineageTag: 650bdbc9-3fbf-5d6b-b06f-7d54028677a6
+
+	/// Contacts with at least one redemption.
+	measure 'Redeeming Contacts' =
+			COUNTROWS (
+			    SUMMARIZE (
+			        fact_coupon_redemption,
+			        fact_coupon_redemption[campaign_id],
+			        fact_coupon_redemption[household_id]
+			    )
+			)
+		formatString: #,0
+		displayFolder: Campaigns
+		lineageTag: 919acebf-20af-5d59-a273-ae6133477a8d
+
+	/// Redeeming contacts as a share of contacts.
+	measure 'Redemption Rate' = DIVIDE ( [Redeeming Contacts], [Contacts] )
+		formatString: 0.0%
+		displayFolder: Campaigns
+		lineageTag: d8cb5a34-72cf-554e-ad75-2b7ac64fb7ef
+
+	/// Contacted minus other households. Not a campaign effect.
+	measure 'Raw Weekly Gap' =
+			CALCULATE (
+			    MAX ( campaign_effect_pooled[raw_gap] ),
+			    REMOVEFILTERS ( campaign_effect_pooled ),
+			    campaign_effect_pooled[history_weeks] = 12,
+			    campaign_effect_pooled[group] = "All",
+			    campaign_effect_pooled[window] = "actual",
+			    campaign_effect_pooled[outcome] = "change"
+			)
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: c29613a9-40e0-5541-976b-66e6add7e460
+
+	/// Causal estimate, dollars per household per week.
+	measure 'Campaign Effect' =
+			CALCULATE (
+			    MAX ( campaign_effect_pooled[effect] ),
+			    REMOVEFILTERS ( campaign_effect_pooled ),
+			    campaign_effect_pooled[history_weeks] = 12,
+			    campaign_effect_pooled[group] = "All",
+			    campaign_effect_pooled[window] = "actual",
+			    campaign_effect_pooled[outcome] = "change"
+			)
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: 80c322db-64a2-5560-a48b-c261ecb94f06
+
+	/// Lower end of the 95% interval.
+	measure 'Campaign Effect Low' =
+			CALCULATE (
+			    MAX ( campaign_effect_pooled[ci_low] ),
+			    REMOVEFILTERS ( campaign_effect_pooled ),
+			    campaign_effect_pooled[history_weeks] = 12,
+			    campaign_effect_pooled[group] = "All",
+			    campaign_effect_pooled[window] = "actual",
+			    campaign_effect_pooled[outcome] = "change"
+			)
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: b678c23d-b18f-53ad-bff0-e1bbe06f3bbb
+
+	/// Upper end of the 95% interval.
+	measure 'Campaign Effect High' =
+			CALCULATE (
+			    MAX ( campaign_effect_pooled[ci_high] ),
+			    REMOVEFILTERS ( campaign_effect_pooled ),
+			    campaign_effect_pooled[history_weeks] = 12,
+			    campaign_effect_pooled[group] = "All",
+			    campaign_effect_pooled[window] = "actual",
+			    campaign_effect_pooled[outcome] = "change"
+			)
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: 81dca4a7-9fed-515b-bd8f-9f2a12a9564b
+
+	/// Same method on dates with no campaign start. Should be near 0.
+	measure 'Placebo Effect' =
+			CALCULATE (
+			    MAX ( campaign_effect_pooled[effect] ),
+			    REMOVEFILTERS ( campaign_effect_pooled ),
+			    campaign_effect_pooled[history_weeks] = 12,
+			    campaign_effect_pooled[group] = "All",
+			    campaign_effect_pooled[window] = "placebo",
+			    campaign_effect_pooled[outcome] = "change"
+			)
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: a43e9b67-2e9e-5d63-89a6-e0b8c352520e
+
+	/// Shown only when one campaign is in context.
+	measure 'Effect by Campaign' = IF ( HASONEVALUE ( dim_campaign[campaign_id] ), MAX ( campaign_effect[effect] ) )
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: a4a07f51-8faa-5ab1-b662-d9bb09607f08
+
+	measure 'Effect by Campaign Low' = IF ( HASONEVALUE ( dim_campaign[campaign_id] ), MAX ( campaign_effect[ci_low] ) )
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: e4df3d55-2b22-5773-aa26-a223a30e496f
+
+	measure 'Effect by Campaign High' = IF ( HASONEVALUE ( dim_campaign[campaign_id] ), MAX ( campaign_effect[ci_high] ) )
+		formatString: "$"#,0.00
+		displayFolder: Campaigns
+		lineageTag: 53144db1-91ae-5597-964a-4835708a9c5d
+
+	column placeholder
+		dataType: int64
+		isHidden
+		lineageTag: a25658a1-41db-566f-9d77-a30f5e55c512
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [placeholder = Int64.Type], {{1}})
+

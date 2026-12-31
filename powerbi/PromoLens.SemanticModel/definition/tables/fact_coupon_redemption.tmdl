@@ -1,0 +1,52 @@
+/// One row per coupon redeemed.
+table fact_coupon_redemption
+	lineageTag: c69e4220-bd43-594c-9fb9-93fd82392710
+
+	column campaign_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ff37ba7c-e842-5100-8390-acf0eeb14cb9
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column household_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 43643ddf-9b8e-5a95-bd81-6b18afd96ba4
+		summarizeBy: none
+		sourceColumn: household_id
+
+	column coupon_upc
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 78a522b7-a98e-58ad-95e6-7a863698a68d
+		summarizeBy: none
+		sourceColumn: coupon_upc
+
+	column redemption_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 437b47de-5573-5d05-80d4-d65afa5af2ac
+		summarizeBy: none
+		sourceColumn: redemption_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition fact_coupon_redemption = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_coupon_redemption.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"campaign_id", Int64.Type},
+				        {"household_id", Int64.Type},
+				        {"coupon_upc", Int64.Type},
+				        {"redemption_date", type date}
+				    })
+				in
+				    Typed
+

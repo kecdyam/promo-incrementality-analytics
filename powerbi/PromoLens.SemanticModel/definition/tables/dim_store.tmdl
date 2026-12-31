@@ -1,0 +1,30 @@
+/// One row per store.
+table dim_store
+	lineageTag: 712b9ea4-b3fd-574d-822a-3cd087dc3989
+
+	column store_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: e597d5f8-5514-5a16-a638-2990291f063b
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column has_promotion_feed
+		dataType: boolean
+		lineageTag: 7f13444e-d4f8-557f-9c90-f8aaba036abf
+		summarizeBy: none
+		sourceColumn: has_promotion_feed
+
+	partition dim_store = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\dim_store.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"store_id", Int64.Type},
+				        {"has_promotion_feed", type logical}
+				    })
+				in
+				    Typed
+

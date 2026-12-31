@@ -1,0 +1,12 @@
+covariate,campaign_id,before,after
+spend_block1,18,0.870831,-8.56038e-13
+spend_block2,18,0.858314,-2.95553e-12
+spend_block3,18,0.721904,-5.4552e-14
+spend_block4,18,0.753712,8.38449e-13
+trips,18,0.861387,-7.85949e-12
+active_weeks,18,1.38281,-8.48898e-13
+discount_rate,18,-0.0772274,3.03352e-13
+used_coupon,18,0.678009,-1.04754e-12
+promoted_share,18,-0.0474921,1.61463e-13
+prior_contacts,18,1.46011,-8.09849e-13
+has_demographics,18,1.02569,-1.08476e-12

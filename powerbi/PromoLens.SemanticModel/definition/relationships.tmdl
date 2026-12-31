@@ -1,0 +1,40 @@
+relationship efeba522-72d2-54a5-9811-798ec7d05b8b
+	fromColumn: fact_sales.date_day
+	toColumn: dim_date.date_day
+
+relationship f3ab807c-ace4-5e63-be0d-cd22de4fa348
+	fromColumn: fact_sales.household_id
+	toColumn: dim_household.household_id
+
+relationship 9608808b-98ed-59d8-8c4c-5d9e3604e9a8
+	fromColumn: fact_sales.product_id
+	toColumn: dim_product.product_id
+
+relationship 4daa8620-e9ad-5876-bea3-0ab1ddbdcba1
+	fromColumn: fact_sales.store_id
+	toColumn: dim_store.store_id
+
+relationship c781dab7-0fd2-568c-be13-6671039b0d72
+	fromColumn: fact_campaign_contact.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship a783aa32-3d50-585a-8783-45a27a9d8d3f
+	fromColumn: fact_campaign_contact.household_id
+	toColumn: dim_household.household_id
+
+relationship 1a0b1a74-e708-5692-a630-2965aac4b2d5
+	fromColumn: fact_coupon_redemption.campaign_id
+	toColumn: dim_campaign.campaign_id
+
+relationship cb92d6ad-d8fe-59a0-9cee-0574811d3edc
+	fromColumn: fact_coupon_redemption.household_id
+	toColumn: dim_household.household_id
+
+relationship 533cc75e-ca38-5b2d-a353-bea0b5eb37a8
+	fromColumn: fact_coupon_redemption.redemption_date
+	toColumn: dim_date.date_day
+
+relationship ff1c54e7-0ac7-5b8a-bd2c-23059a7658d0
+	fromColumn: campaign_effect.campaign_id
+	toColumn: dim_campaign.campaign_id
+

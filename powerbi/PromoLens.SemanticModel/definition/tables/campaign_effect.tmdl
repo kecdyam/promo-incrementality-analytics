@@ -1,0 +1,125 @@
+/// Causal estimate for each campaign, from the Python model.
+table campaign_effect
+	lineageTag: c8d923da-18e5-5c47-8e40-c5141b49bd51
+
+	column campaign_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 22df24c9-d98a-59da-9ac2-8f1eeae59ac7
+		summarizeBy: none
+		sourceColumn: campaign_id
+
+	column campaign_type
+		dataType: string
+		lineageTag: 3551c137-0321-515f-b2fd-e083eb80ad36
+		summarizeBy: none
+		sourceColumn: campaign_type
+
+	column treated
+		dataType: int64
+		formatString: 0
+		lineageTag: 94198250-9e8a-528c-82e1-66d9309af4cf
+		summarizeBy: none
+		sourceColumn: treated
+
+	column effective_controls
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 5fec7688-a1f0-5135-8552-1a49f55439d6
+		summarizeBy: none
+		sourceColumn: effective_controls
+
+	column baseline_weekly_spend
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 99e2ade1-6e82-56c3-b9af-71266d371571
+		summarizeBy: none
+		sourceColumn: baseline_weekly_spend
+
+	column raw_gap
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ca2891d0-a8ea-52ae-81fb-c38013483abc
+		summarizeBy: none
+		sourceColumn: raw_gap
+
+	column effect
+		dataType: double
+		formatString: #,0.00
+		lineageTag: a465ef7a-ebc9-5975-bdba-57d4f558c7c6
+		summarizeBy: none
+		sourceColumn: effect
+
+	column se
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 292d10b8-393c-53fc-92c8-5ed0675f7656
+		summarizeBy: none
+		sourceColumn: se
+
+	column ci_low
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 3f43acb3-ea8e-54fc-b286-c4404f29ca54
+		summarizeBy: none
+		sourceColumn: ci_low
+
+	column ci_high
+		dataType: double
+		formatString: #,0.00
+		lineageTag: aae9cc0f-0b03-5572-a752-4392099cba03
+		summarizeBy: none
+		sourceColumn: ci_high
+
+	column p_value
+		dataType: double
+		formatString: #,0.00
+		lineageTag: e7805bb2-2616-5d55-a102-95f644d771c6
+		summarizeBy: none
+		sourceColumn: p_value
+
+	column matched_effect
+		dataType: double
+		formatString: #,0.00
+		lineageTag: cd7e4f18-913f-5f10-8519-63486e4f8dd9
+		summarizeBy: none
+		sourceColumn: matched_effect
+
+	column matched_se
+		dataType: double
+		formatString: #,0.00
+		lineageTag: bfb7cc1c-ed41-5f5c-b5bf-63b53fe0bdbb
+		summarizeBy: none
+		sourceColumn: matched_se
+
+	column p_adjusted
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1b148265-d58a-510f-9274-e88715960ae6
+		summarizeBy: none
+		sourceColumn: p_adjusted
+
+	partition campaign_effect = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\campaign_effect.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"campaign_id", Int64.Type},
+				        {"campaign_type", type text},
+				        {"treated", Int64.Type},
+				        {"effective_controls", type number},
+				        {"baseline_weekly_spend", type number},
+				        {"raw_gap", type number},
+				        {"effect", type number},
+				        {"se", type number},
+				        {"ci_low", type number},
+				        {"ci_high", type number},
+				        {"p_value", type number},
+				        {"matched_effect", type number},
+				        {"matched_se", type number},
+				        {"p_adjusted", type number}
+				    })
+				in
+				    Typed
+

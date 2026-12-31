@@ -1,0 +1,15 @@
+/// Month number since first purchase. Not related to other tables; read by Cohort Retention.
+table month_offset
+	lineageTag: f1a2c1fd-5e98-5482-b570-c82365af8a6e
+
+	column months_since_first
+		dataType: int64
+		formatString: 0
+		lineageTag: c091c95a-dc9a-5b55-aa3e-ba7441f2a741
+		summarizeBy: none
+		sourceColumn: months_since_first
+
+	partition month_offset = m
+		mode: import
+		source = Table.FromList({0..11}, Splitter.SplitByNothing(), type table [months_since_first = Int64.Type])
+

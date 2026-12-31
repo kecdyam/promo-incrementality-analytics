@@ -1,0 +1,30 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["_Measures","dim_date","dim_household","dim_product","dim_store","dim_campaign","fact_sales","fact_campaign_contact","fact_coupon_redemption","campaign_effect","campaign_effect_pooled","month_offset","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table dim_date
+ref table dim_household
+ref table dim_product
+ref table dim_store
+ref table dim_campaign
+ref table fact_sales
+ref table fact_campaign_contact
+ref table fact_coupon_redemption
+ref table campaign_effect
+ref table campaign_effect_pooled
+ref table month_offset
+
+ref cultureInfo en-US
+

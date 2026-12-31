@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "products_03",
+  "position": {
+    "x": 333,
+    "y": 72,
+    "z": 300,
+    "width": 301,
+    "height": 92,
+    "tabOrder": 300
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Net Sales Second 25 Weeks"
+                }
+              },
+              "queryRef": "_Measures.Net Sales Second 25 Weeks",
+              "nativeQueryRef": "Net Sales Second 25 Weeks"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

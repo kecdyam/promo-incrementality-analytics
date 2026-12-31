@@ -1,0 +1,4 @@
+sort_order,driver,first_13wk,last_13wk,pct_change,sales_effect,sales_first,sales_last
+1,Active households,2285,2321,0.0158,18010,1.12371e+06,1.18102e+06
+2,Trips per household,16.68,16.82,0.0085,9771,1.12371e+06,1.18102e+06
+3,Sales per trip,29.49,30.26,0.026,29533,1.12371e+06,1.18102e+06

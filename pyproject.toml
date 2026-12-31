@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promolens"
+version = "1.0.0"
+description = "Grocery campaign incrementality and retention analytics"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+  "duckdb>=1.4,<3", "holidays>=0.60", "numpy>=2.0", "pandas>=2.2,<4", "pyarrow>=17",
+  "pyreadr>=0.5", "python-dotenv>=1.0", "requests>=2.32", "scikit-learn>=1.5",
+  "scipy>=1.14", "statsmodels>=0.14.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+notebooks = ["ipykernel>=6", "matplotlib>=3.9", "nbconvert>=7", "nbformat>=5"]
+
+[project.scripts]
+promolens = "promolens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+promolens = ["templates/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/build_notebooks.py" = ["E501"]  # notebook cells are kept as single source strings

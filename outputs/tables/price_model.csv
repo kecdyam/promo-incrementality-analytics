@@ -1,0 +1,5 @@
+term,label,estimate,se,ci_low,ci_high,p_value,products,product_weeks,r2_within
+log_shelf_price,Shelf price elasticity,-0.232308,0.0644196,-0.358571,-0.106046,0.00031075,1406,68706,0.260682
+log_discount,Loyalty-discount elasticity,-1.55815,0.0384281,-1.63347,-1.48283,0,1406,68706,0.260682
+display_share,Display in all stores,1.41967,0.052471,1.31683,1.52252,3.21617e-161,1406,68706,0.260682
+mailer_share,Mailer in all stores,0.23653,0.0160743,0.205024,0.268035,5.18301e-49,1406,68706,0.260682

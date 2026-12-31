@@ -1,0 +1,10 @@
+feature,label,odds_ratio,ci_low,ci_high,p_value
+log_recency_days,Days since last trip (log),1.83646,1.36918,2.46323,4.96406e-05
+was_contacted,Contacted by a campaign,1.13619,0.866221,1.4903,0.356306
+departments,Departments shopped,1.05661,0.710209,1.57195,0.785882
+private_label_share,Private-label share,0.974467,0.825603,1.15017,0.75976
+discount_rate,Loyalty discount rate,0.892243,0.764987,1.04067,0.14644
+trend,Recent vs earlier weekly spend,0.849736,0.720343,1.00237,0.0533748
+log_basket,Sales per trip (log),0.759629,0.613103,0.941175,0.011922
+log_trips,Trips in 26 weeks (log),0.757544,0.386513,1.48475,0.418652
+active_week_share,Share of weeks with a trip,0.230478,0.0913476,0.581515,0.00188328

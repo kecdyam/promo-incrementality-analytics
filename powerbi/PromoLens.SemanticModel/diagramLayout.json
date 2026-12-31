@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1727.4083578046914,
+            "y": 272.20139891035046
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "583a0f5f-fe0e-5129-81bb-f9822eda65b3",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1493.4083578046914,
+            "y": 22.275649686017118
+          },
+          "nodeIndex": "campaign_effect",
+          "nodeLineageTag": "c8d923da-18e5-5c47-8e40-c5141b49bd51",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2011.4083578046914,
+            "y": 272.20139891035046
+          },
+          "nodeIndex": "campaign_effect_pooled",
+          "nodeLineageTag": "71beba12-6878-59fb-b1e1-2ed95ee5a944",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1209.1696354303781,
+            "y": 111.81577469153137
+          },
+          "nodeIndex": "dim_campaign",
+          "nodeLineageTag": "138a3b0c-082a-59c7-951a-e59941bf14f8",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.31993286173588,
+            "y": 435.14163750440673
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "1e622dd7-eabf-5b8c-bdcc-87b3d033868f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.86846785858256,
+            "y": 54.760500638010058
+          },
+          "nodeIndex": "dim_household",
+          "nodeLineageTag": "80cd2515-b707-5e6c-882c-75aa01de31de",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50.048841268945807,
+            "y": 522.40279782070093
+          },
+          "nodeIndex": "dim_product",
+          "nodeLineageTag": "b2f2fc80-c491-535d-8015-4272b891a395",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 189.86556144214012
+          },
+          "nodeIndex": "dim_store",
+          "nodeLineageTag": "712b9ea4-b3fd-574d-822a-3cd087dc3989",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 919.79877158633781,
+            "y": -50
+          },
+          "nodeIndex": "fact_campaign_contact",
+          "nodeLineageTag": "40fd182a-99ae-5436-be91-a314c8c71df9",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 919.2390999443918,
+            "y": 314.75462706405449
+          },
+          "nodeIndex": "fact_coupon_redemption",
+          "nodeLineageTag": "c69e4220-bd43-594c-9fb9-93fd82392710",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.94883303150459,
+            "y": 214.83658482141624
+          },
+          "nodeIndex": "fact_sales",
+          "nodeLineageTag": "914da09c-cde7-51fa-973c-fc18e2034dba",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2295.4083578046911,
+            "y": 370.20139891035046
+          },
+          "nodeIndex": "month_offset",
+          "nodeLineageTag": "f1a2c1fd-5e98-5482-b570-c82365af8a6e",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,6 @@
+/// Folder holding the Parquet extracts. Change it once, under Transform data > Edit parameters.
+expression DataFolder = "D:\VIT docs\promo-incrementality-analytics\promo-incrementality-analytics\data\bi" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e8369c01-694e-5d34-a74c-47f054a5b644
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,124 @@
+/// One row per household, basket and product.
+table fact_sales
+	lineageTag: 914da09c-cde7-51fa-973c-fc18e2034dba
+
+	column date_day
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 74f1ca15-4ebb-520e-936f-1e84f68a5fa4
+		summarizeBy: none
+		sourceColumn: date_day
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sale_hour
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fd3eedfb-dd95-53e5-9625-d2578c646b41
+		summarizeBy: none
+		sourceColumn: sale_hour
+
+	column basket_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dbe01426-c201-5e11-b2da-2e5738574f2b
+		summarizeBy: none
+		sourceColumn: basket_id
+
+	column household_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 86cfd382-150d-532b-a066-fc5e0c30b662
+		summarizeBy: none
+		sourceColumn: household_id
+
+	column store_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 85f901fa-db18-534c-82df-e877707fffde
+		summarizeBy: none
+		sourceColumn: store_id
+
+	column product_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4c1c72ae-d4ac-52f0-a2dd-bc7e51c0e522
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 788fb226-4a58-59c6-8c05-ffc93e2e3227
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column net_sales
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 24aef579-5cd5-5134-944e-55d22ae2dc9d
+		summarizeBy: none
+		sourceColumn: net_sales
+
+	column loyalty_discount
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 0c6defa2-924d-58e4-8f2c-53e00682780d
+		summarizeBy: none
+		sourceColumn: loyalty_discount
+
+	column manufacturer_coupon
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 2d844c30-3bc0-5931-a416-bf5aef12a2b4
+		summarizeBy: none
+		sourceColumn: manufacturer_coupon
+
+	column coupon_match
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 350b333f-abd1-5bd6-a399-52c58673f6cf
+		summarizeBy: none
+		sourceColumn: coupon_match
+
+	column shelf_value
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 7ca6b8af-20c8-5387-b107-0f3bc9f970dc
+		summarizeBy: none
+		sourceColumn: shelf_value
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "\fact_sales.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {
+				        {"date_day", type date},
+				        {"sale_hour", Int64.Type},
+				        {"basket_id", Int64.Type},
+				        {"household_id", Int64.Type},
+				        {"store_id", Int64.Type},
+				        {"product_id", Int64.Type},
+				        {"quantity", Int64.Type},
+				        {"net_sales", type number},
+				        {"loyalty_discount", type number},
+				        {"manufacturer_coupon", type number},
+				        {"coupon_match", type number},
+				        {"shelf_value", type number}
+				    })
+				in
+				    Typed
+
