@@ -17,7 +17,7 @@ def model():
     for path in (MODEL / "tables").glob("*.tmdl"):
         body = path.read_text(encoding="utf-8")
         columns |= {(path.stem, c) for c in re.findall(r"^\tcolumn (\S+)", body, re.M)}
-        measures |= set(re.findall(r"^\tmeasure '([^']+)'", body, re.M))
+        measures |= {m[0] or m[1] for m in re.findall(r"^\tmeasure (?:'([^']+)'|([^\s=]+))", body, re.M)}
         if path.stem == "_Measures":
             dax.append(body.split("\tcolumn placeholder")[0])
     return columns, measures, "\n".join(dax)
